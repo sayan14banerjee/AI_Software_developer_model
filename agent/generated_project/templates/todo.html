@@ -1,0 +1,56 @@
+<!-- Todo List Page Template -->
+
+<!-- Todo List Display -->
+<h1>Todo List {{ todo_list_id }}</h1>
+<ul>
+    {% for todo_item in todo_items %}
+        <li>
+            {{ todo_item.text }}
+            <form action="/delete_todo_item" method="post">
+                <input type="hidden" name="todo_item_id" value="{{ todo_item.id }}">
+                <input type="submit" value="Delete">
+            </form>
+            <form action="/edit_todo_item" method="post">
+                <input type="hidden" name="todo_item_id" value="{{ todo_item.id }}">
+                <input type="text" name="new_text" value="{{ todo_item.text }}">
+                <input type="submit" value="Edit">
+            </form>
+        </li>
+    {% endfor %}
+</ul>
+
+<!-- Todo Item Creation Form -->
+<form action="/create_todo_item" method="post">
+    <input type="text" name="new_text" placeholder="Enter new todo item text">
+    <input type="submit" value="Create">
+</form>
+
+<!-- Define variables and functions -->
+{% set todo_list_id = 1 %}
+{% set todo_item_id = 1 %}
+
+{% macro create_todo_item(new_text) %}
+    <!-- Create a new todo item -->
+    <li>
+        {{ new_text }}
+        <form action="/delete_todo_item" method="post">
+            <input type="hidden" name="todo_item_id" value="{{ todo_item_id }}">
+            <input type="submit" value="Delete">
+        </form>
+        <form action="/edit_todo_item" method="post">
+            <input type="hidden" name="todo_item_id" value="{{ todo_item_id }}">
+            <input type="text" name="new_text" value="{{ new_text }}">
+            <input type="submit" value="Edit">
+        </form>
+    </li>
+{% endmacro %}
+
+{% macro delete_todo_item(todo_item_id) %}
+    <!-- Delete a todo item -->
+    <p>Todo item {{ todo_item_id }} deleted.</p>
+{% endmacro %}
+
+{% macro edit_todo_item(todo_item_id, new_text) %}
+    <!-- Edit a todo item -->
+    <p>Todo item {{ todo_item_id }} edited to {{ new_text }}.</p>
+{% endmacro %}

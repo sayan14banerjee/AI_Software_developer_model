@@ -1,0 +1,42 @@
+<!-- Todo List Webpage Template -->
+
+<!-- HTML Structure -->
+<html>
+  <head>
+    <title>Todo List</title>
+    <link rel="stylesheet" href="static/style.css">
+  </head>
+  <body>
+    <h1>Todo List</h1>
+    <div class="todo-container">
+      <!-- Table to display todo items -->
+      <table id="todo-table">
+        <thead>
+          <tr>
+            <th>Todo Item</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="todo-body">
+          <!-- Todo items will be dynamically added here -->
+        </tbody>
+      </table>
+      
+      <!-- Form to add new todo item -->
+      <form id="add-todo-form">
+        <input type="text" id="new-todo" placeholder="Enter new todo item">
+        <button type="submit">Add Todo</button>
+      </form>
+      
+      <!-- Form to edit todo item -->
+      <form id="edit-todo-form" style="display: none;">
+        <input type="text" id="edit-todo" placeholder="Edit todo item">
+        <button type="submit">Save Changes</button>
+        <button type="button" id="cancel-edit">Cancel</button>
+      </form>
+    </div>
+
+    <!-- JavaScript file for application logic -->
+    <script src="static/app.js"></script>
+  </body>
+</html>
